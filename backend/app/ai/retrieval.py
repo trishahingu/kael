@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
 from app.models.memory import Memory
-from app.ai.embeddings import create_embedding
+from app.ai.embeddings import generate_embedding
 from app.ai.similarity import cosine_similarity
 
 
@@ -15,7 +15,7 @@ def retrieve_memories(
     Semantic retrieval using cosine similarity.
     """
 
-    query_embedding = create_embedding(query)
+    query_embedding = generate_embedding(query)
 
     memories = (
         db.query(Memory)

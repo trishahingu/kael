@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Session
 
 from app.models.memory import Memory
-from app.ai.embeddings import create_embedding
+from app.ai.embeddings import generate_embedding
 from app.ai.memory_classifier import classify_memory
 
 def create_memory(db: Session, user_id: int, content: str):
 
-    embedding = create_embedding(content)
+    embedding = generate_embedding(content)
 
     metadata = classify_memory(content)
 
@@ -33,7 +33,7 @@ def update_memory(db: Session, memory_id: int, data):
 
     if data.content is not None:
         memory.content = data.content
-        memory.embedding = create_embedding(data.content)
+        memory.embedding = generate_embedding(data.content)
 
     if data.category is not None:
         memory.category = data.category

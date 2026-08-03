@@ -8,23 +8,33 @@ from app.core.security import verify_password, create_access_token
 def login_user(db: Session, email: str, password: str):
     user = db.query(User).filter(User.email == email).first()
 
+    print("=" * 50)
+    print("Email Entered :", email)
+    print("Password Entered :", password)
+
     if not user:
+        print("❌ User not found")
         return None
 
-    if not verify_password(password, user.password):
+    print("User Email :", user.email)
+    print("Stored Hash :", user.password)
+
+    valid = verify_password(password, user.password)
+    print("Password Valid :", valid)
+
+    if not valid:
         return None
 
     token = create_access_token(
-        data={
-            "sub": user.email,
-            "user_id": user.id
-        }
+        data={"sub": str(user.id)}
     )
 
     return {
         "access_token": token,
         "token_type": "bearer"
     }
+
+
 
 def create_user(db: Session, user: UserCreate):
     existing = db.query(User).filter(User.email == user.email).first()
